@@ -1,0 +1,165 @@
+<a class="skip" href="#work">Skip to the projects</a>
+
+<header class="wrap top">
+  <a class="name" href="#top">Karam Najjar</a>
+  <nav aria-label="Main">
+    <a href="#maritella">Maritella</a>
+    <a href="#gaming-hall">Gaming Hall</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap intro">
+    <h1>I build Angular apps for people who still count their money on paper.</h1>
+    <p>
+      I’m Karam, a front-end developer in Latakia, Syria. At work I build dashboards and business systems. In my own time I made two apps
+      for small businesses, and three shops and three game halls use them today.
+    </p>
+  </section>
+
+  <div id="work">
+    <section id="maritella" class="project maritella" aria-labelledby="maritella-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="maritella-title">Maritella <span lang="ar" dir="rtl">ماريتيلا</span></h2>
+          <p>Sales and stock for small shops, with no internet needed. The name hides the word it’s about: ma‑retail‑la.</p>
+        </div>
+
+        <app-screenshot name="maritella-dashboard" [width]="1800" [height]="1125" [priority]="true"
+          alt="Maritella dashboard with today’s sales and profit, stock levels and the best-selling products" />
+
+        <div class="story">
+          <div>
+            <h3>It started with a tobacco shop</h3>
+            <p>
+              I know the owner. The shop ran on pen and paper, so nobody could say what it had sold, what it had earned or where
+              the money went. Now a sale takes one click and everything is saved.
+            </p>
+            <p>
+              The owner sent me bugs and ideas, I worked through them and published a new version, and today three shops use it for free. It works fully offline,
+              because the internet here drops often and a customer won’t wait for it to come back.
+            </p>
+          </div>
+          <dl>
+            <div><dt>Used by</dt><dd>3 shops</dd></div>
+            <div><dt>Runs on</dt><dd>Windows and the browser</dd></div>
+            <div><dt>Built with</dt><dd>Angular 22, TypeScript, IndexedDB, Electron</dd></div>
+            <div><dt>Tests</dt><dd>Over 200 automated test cases</dd></div>
+            <div><dt>My part</dt><dd>The idea, the first version, the product decisions and the releases</dd></div>
+          </dl>
+        </div>
+
+        <div class="demo">
+          <h3>The hard part was finding the real profit</h3>
+          <p>
+            Shops here buy stock at one exchange rate and sell it at another. When the Syrian pound falls, a notebook shows profit that isn’t
+            there. Maritella keeps the dollar cost of every batch and sells the oldest stock first (FIFO), so the profit it shows is the real one. Try it:
+          </p>
+          <app-profit-demo />
+        </div>
+
+        <div class="pair">
+          <app-screenshot name="maritella-batches" [width]="1800" [height]="1125"
+            alt="Stock batches of one product, each with its own date, quantity and cost"
+            caption="Each batch of stock keeps the cost it was bought at." />
+          <app-screenshot name="maritella-sale" [width]="1800" [height]="1125"
+            alt="The sale screen with quick product buttons and a cart showing the total in pounds and dollars"
+            caption="Selling: scan a barcode or tap a favourite, then confirm." />
+        </div>
+
+        <div class="arabic">
+          <app-screenshot name="maritella-arabic" [width]="1800" [height]="1125"
+            alt="The dashboard in Arabic, laid out from right to left"
+            caption="In Arabic, the whole layout turns from right to left." />
+          <app-screenshot name="maritella-phone" [width]="585" [height]="1266" alt="The sale screen in Arabic on a phone" />
+        </div>
+      </div>
+    </section>
+
+    <section id="gaming-hall" class="project hall" aria-labelledby="hall-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="hall-title">Gaming Hall</h2>
+          <p>One Android phone that runs a whole game hall: play time, orders, debts and the cash drawer.</p>
+        </div>
+
+        <div class="phones">
+          <app-screenshot name="hall-home" [width]="720" [height]="1503" alt="Home screen with six devices, four of them being played on"
+            caption="Every device, its time and its cost." />
+          <app-screenshot name="hall-session" [width]="720" [height]="1503" alt="One running session with a timer, the price so far and the orders"
+            caption="One session, with its orders." />
+          <app-screenshot name="hall-drawer" [width]="720" [height]="1503" alt="Cash drawer screen warning that 850 pounds were expected when it was opened with 500"
+            caption="The drawer notices missing cash." />
+          <app-screenshot name="hall-arabic" [width]="720" [height]="1503" alt="Home screen in Arabic with the dark look"
+            caption="Arabic is the default." />
+        </div>
+
+        <div class="story">
+          <div>
+            <h3>Forgotten minutes are lost money</h3>
+            <p>
+              Halls here rent PlayStations by the hour. Owners with two or three devices kept the times in their heads, and others wrote them
+              down. When someone forgot when a session started or ended, the hall lost money.
+            </p>
+            <p>
+              My first try, PlayStation Lounge, was my first mobile app and my first time using Ionic. It was full of bugs. I kept its core logic
+              and what it taught me, and Gaming Hall replaced it. It’s now in a pilot with three halls. They like that it works offline, and that at the end
+              of the day they know what they made and what they spent.
+            </p>
+          </div>
+          <dl>
+            <div><dt>Used by</dt><dd>3 halls, as a pilot</dd></div>
+            <div><dt>Runs on</dt><dd>Android</dd></div>
+            <div><dt>Built with</dt><dd>Angular 22, Ionic, Capacitor, SQLite</dd></div>
+            <div><dt>Tests</dt><dd>Over 100 automated test cases</dd></div>
+            <div><dt>My part</dt><dd>The business rules, the choice of technology and the testing. It builds on the core logic of my first app</dd></div>
+          </dl>
+        </div>
+
+        <div class="notes">
+          <div>
+            <h3>81 seconds, charged as 6 minutes</h3>
+            <p>
+              While trying the app I noticed that pausing looked wrong. Each pause was rounded to full minutes, so a short game with five pauses
+              cost far too much. Now the exact play time is added up first and rounded once, at the end. A test checks this on 300
+              generated sessions.
+            </p>
+          </div>
+          <div>
+            <h3>What I decided not to build yet</h3>
+            <p>
+              One owner asked to follow his hall from home. That needs accounts, permissions, a server and a steady connection. Small halls can’t carry
+              those costs and I don’t charge them, so for now the app stays simple and offline.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap work" aria-labelledby="work-title">
+    <h2 id="work-title">At work</h2>
+    <div>
+      <p>
+        I’ve been a front-end developer at StorexWeb since September 2023, on about seven projects in Angular 15 and 19: dashboards, business systems
+        and websites. I’ve built more than 20 reusable components, added to the core library that all our projects share, and set up a new
+        project from scratch.
+      </p>
+      <p>Before that I tested software there for 17 months, by hand and with Katalon Studio.</p>
+      <p>That work is confidential, so I can’t show it here.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Write to me</h2>
+    <p><a class="mail" href="mailto:karam.najjar1@gmail.com">karam.najjar1&#64;gmail.com</a></p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/karam-najjar-d/">LinkedIn</a>
+      <a href="https://github.com/Karam-Najjar">GitHub</a>
+    </p>
+    <p class="small">The shops, halls, people and amounts in the pictures are made up. The code of both apps is private, and I’m happy to walk you through it.</p>
+  </div>
+</footer>

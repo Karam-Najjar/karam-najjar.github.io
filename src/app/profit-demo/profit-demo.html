@@ -1,0 +1,45 @@
+<div class="controls">
+  <label for="rate">
+    Exchange rate today <strong>$1 = {{ rate() }} SYP</strong>
+  </label>
+  <input id="rate" type="range" min="100" max="180" [value]="rate()" (input)="rate.set(numberFrom($event))" />
+
+  <label for="quantity">
+    Bottles sold <strong>{{ quantity() }}</strong>
+  </label>
+  <input id="quantity" type="range" min="1" max="10" [value]="quantity()" (input)="quantity.set(numberFrom($event))" />
+
+  <p class="stock">
+    Olive oil sells for ${{ price | number: '1.2-2' }} a bottle. The shop bought
+    @for (batch of stock; track batch.rateWhenBought) {
+      {{ batch.quantity }} bottles at ${{ batch.unitCostUsd | number: '1.2-2' }} when the rate was {{ batch.rateWhenBought }}{{ $last ? '.' : ', then ' }}
+    }
+  </p>
+</div>
+
+<div class="results" aria-live="polite">
+  <div class="result">
+    <p>The notebook says you earned</p>
+    <p class="amount">{{ profit().notebookSyp | number: '1.0-0' }} <span>SYP</span></p>
+    <div class="bar"><div class="fill fill--notebook" [style.width.%]="barWidth(profit().notebookSyp)"></div></div>
+  </div>
+  <div class="result">
+    <p>You really earned</p>
+    <p class="amount">{{ profit().realSyp | number: '1.0-0' }} <span>SYP</span></p>
+    <div class="bar"><div class="fill" [style.width.%]="barWidth(profit().realSyp)"></div></div>
+  </div>
+  <p class="verdict">
+    @if (difference() > 0) {
+      {{ difference() | number }} SYP of that “profit” only exists because the pound lost value. Refilling the shelf will use it up.
+    } @else if (difference() < 0) {
+      The pound got stronger, so the notebook hides {{ -difference() | number }} SYP of real profit.
+    } @else {
+      At this rate, both numbers agree.
+    }
+    @if (taken().length > 1) {
+      This sale uses the {{ taken()[0].quantity }} older bottles first, then {{ taken()[1].quantity }} from the newer batch.
+    } @else {
+      This sale only uses the older batch.
+    }
+  </p>
+</div>
